@@ -1,4 +1,6 @@
 const news_grid = document.querySelector<HTMLDivElement>(".news-grid");
+const explore_news_grid =
+  document.querySelector<HTMLDivElement>(".explore-news-grid");
 
 type News = {
   ai: {
@@ -58,7 +60,7 @@ const getAllNews = async () => {
     const data: NewsResponse = await response.json();
 
     allNews = data?.results;
-    latestNews = data?.results?.slice(1, 4);
+    latestNews = data?.results?.slice(0, 3);
 
     if (!response.ok) {
       console.log("Something went wrong in Response");
@@ -74,41 +76,57 @@ await getAllNews();
 
 console.log(latestNews);
 
+function createNewsCard(news: News): string {
+  return `
+    <article class="news-card">
+      <div class="news-image">
+        <img
+          src="${news.media?.image_url || "/logo.png"}"
+          alt="World news"
+        />
+
+        <span class="news-category">
+          ${news.category?.join(", ") || "General"}
+        </span>
+      </div>
+
+      <div class="news-info">
+        <div class="news-meta">
+          <span>${news.published_at || "Recently"}</span>
+          <span>5 min read</span>
+        </div>
+
+        <h3>${news.title}</h3>
+
+        <p>
+          ${(news.meta_description || news.content || "").slice(0, 100)}...
+        </p>
+
+        <a
+          href="${news.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="read-more"
+        >
+          Read Full Story <span>→</span>
+        </a>
+      </div>
+    </article>
+  `;
+}
+
 function renderNews(): void {
   if (!news_grid) {
     console.error("News grid not found!");
     return;
   }
 
-  news_grid.innerHTML = latestNews
-    .map(
-      (news: News) => `
-        <article class="news-card">
-          <div class="news-image">
-            <img
-              src="${news?.media?.image_url || "/logo.png"}"
-              alt="World news"
-            />
-            <span class="news-category">${news?.category}</span>
-          </div>
+  if (!explore_news_grid) {
+    console.error("Explore news grid not found!");
+    return;
+  }
 
-          <div class="news-info">
-            <div class="news-meta">
-              <span>${news?.published_at}</span>
-              <span>5 min read</span>
-            </div>
+  news_grid.innerHTML = latestNews.map(createNewsCard).join("");
 
-            <h3>
-              ${news?.title}
-            </h3>
-
-            <p>
-               ${news?.meta_description?.slice(0, 100)}
-            </p>
-
-            <a href="#" class="read-more">Read Full Story <span>→</span></a>
-          </div>
-        </article>`,
-    )
-    .join("");
+  explore_news_grid.innerHTML = allNews.map(createNewsCard).join("");
 }
