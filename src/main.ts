@@ -1,3 +1,5 @@
+const news_grid = document.querySelector<HTMLDivElement>(".news-grid");
+
 type News = {
   ai: {
     summary: string;
@@ -37,6 +39,13 @@ type News = {
   url: string;
 };
 
+type NewsResponse = {
+  status: string;
+  total_results: number;
+  results: News[];
+  next_page: string | null;
+};
+
 let allNews: News[] = [];
 let latestNews: News[] = [];
 
@@ -46,14 +55,16 @@ const getAllNews = async () => {
       "https://newsdata.io/api/2/news?apikey=pub_934785c2dfa34729a75ecf98cf3c1406",
     );
 
-    const data = await response.json();
+    const data: NewsResponse = await response.json();
 
     allNews = data?.results;
-    latestNews = data?.results?.slice(0, 3);
+    latestNews = data?.results?.slice(1, 4);
 
     if (!response.ok) {
       console.log("Something went wrong in Response");
     }
+
+    renderNews();
   } catch (error) {
     console.log(error);
   }
@@ -61,4 +72,43 @@ const getAllNews = async () => {
 
 await getAllNews();
 
+console.log(latestNews);
 
+function renderNews(): void {
+  if (!news_grid) {
+    console.error("News grid not found!");
+    return;
+  }
+
+  news_grid.innerHTML = latestNews
+    .map(
+      (news: News) => `
+        <article class="news-card">
+          <div class="news-image">
+            <img
+              src="${news?.media?.image_url || "/logo.png"}"
+              alt="World news"
+            />
+            <span class="news-category">${news?.category}</span>
+          </div>
+
+          <div class="news-info">
+            <div class="news-meta">
+              <span>${news?.published_at}</span>
+              <span>5 min read</span>
+            </div>
+
+            <h3>
+              ${news?.title}
+            </h3>
+
+            <p>
+               ${news?.meta_description?.slice(0, 100)}
+            </p>
+
+            <a href="#" class="read-more">Read Full Story <span>→</span></a>
+          </div>
+        </article>`,
+    )
+    .join("");
+}
