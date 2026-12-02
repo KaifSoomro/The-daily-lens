@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/explore.css">
+    <title>Explore Latest News</title>
+  </head>
+  <body>
+    <main class="explore-page">
+      <!-- Page Heading -->
+      <section class="explore-heading">
+        <div>
+          <span class="explore-label">DISCOVER THE WORLD</span>
+          <h1>Explore Latest News<span>.</span></h1>
+          <p>
+            Explore the latest stories, breaking news and updates from around
+            the world.
+          </p>
+        </div>
+
+        <div class="explore-date">
+          <span class="live-dot"></span>
+          NEWS & UPDATES
+        </div>
+      </section>
+
+      <div class="explore-layout">
+        <!-- LEFT: NEWS FEED -->
+        <section class="news-feed">
+          <div class="feed-toolbar">
+            <div>
+              <h2>All Stories</h2>
+              <p id="results-count">Showing latest articles</p>
+            </div>
+
+            <select id="sort-news" aria-label="Sort news">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+          </div>
+
+          <!-- Active Filters -->
+          <div class="active-filters" id="active-filters"></div>
+
+          <!-- News Cards Render Here -->
+          <div class="explore-news-grid" id="news-grid">
+            <div class="news-loading">Loading articles...</div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="news-pagination" id="pagination">
+            <button id="prev-page" disabled>← Previous</button>
+            <span id="page-number">Page 1</span>
+            <button id="next-page">Next →</button>
+          </div>
+        </section>
+
+        <!-- RIGHT: FILTER SIDEBAR -->
+        <aside class="news-sidebar">
+          <!-- Search -->
+          <div class="filter-panel">
+            <div class="filter-heading">
+              <h3>Search News</h3>
+              <span>01</span>
+            </div>
+
+            <div class="news-search">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
+
+              <input
+                type="search"
+                id="search-news"
+                placeholder="Search articles..."
+                aria-label="Search articles"
+              />
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div class="filter-panel">
+            <div class="filter-heading">
+              <h3>Categories</h3>
+              <span>02</span>
+            </div>
+
+            <div class="category-list" id="category-list">
+              <button class="category-btn active" data-category="all">
+                <span>All News</span>
+                <span>→</span>
+              </button>
+
+              <button class="category-btn" data-category="world">
+                <span>World</span><span>→</span>
+              </button>
+
+              <button class="category-btn" data-category="technology">
+                <span>Technology</span><span>→</span>
+              </button>
+
+              <button class="category-btn" data-category="business">
+                <span>Business</span><span>→</span>
+              </button>
+
+              <button class="category-btn" data-category="sports">
+                <span>Sports</span><span>→</span>
+              </button>
+
+              <button class="category-btn" data-category="entertainment">
+                <span>Entertainment</span><span>→</span>
+              </button>
+
+              <button class="category-btn" data-category="health">
+                <span>Health</span><span>→</span>
+              </button>
+
+              <button class="category-btn" data-category="science">
+                <span>Science</span><span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Date Filter -->
+          <div class="filter-panel">
+            <div class="filter-heading">
+              <h3>Published Date</h3>
+              <span>03</span>
+            </div>
+
+            <select id="date-filter" class="filter-select">
+              <option value="all">Any Time</option>
+              <option value="today">Today</option>
+              <option value="week">Last 7 Days</option>
+              <option value="month">Last 30 Days</option>
+            </select>
+          </div>
+
+          <!-- Reset -->
+          <button class="reset-filters" id="reset-filters">
+            ↻ Reset All Filters
+          </button>
+
+          <!-- Sidebar Info -->
+          <div class="sidebar-note">
+            <span>THE DAILY LENS</span>
+            <h3>A clearer view of what's happening.</h3>
+            <p>Stay informed with stories that matter.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
