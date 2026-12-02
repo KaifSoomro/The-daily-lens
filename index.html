@@ -9,7 +9,7 @@
   <body>
     <nav class="navbar">
       <a href="#" class="logo">
-        <img src="/public/logo.png" alt="logo-img" class="logo_img">
+        <img src="/public/logo.png" alt="logo-img" class="logo_img" />
       </a>
 
       <input type="checkbox" id="menu-toggle" />
@@ -41,6 +41,62 @@
         </svg>
       </a>
     </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">
+          <span class="tag-dot"></span>
+          YOUR DAILY SOURCE OF TRUTH
+        </span>
+
+        <h1>
+          See The World
+          <span>Through A Clearer Lens.</span>
+        </h1>
+
+        <p>
+          Stay informed with the latest news, insights, and stories from around
+          the world. Discover what matters, all in one place.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#latest" class="btn-primary">
+            Explore Latest News
+            <span>→</span>
+          </a>
+
+          <a href="#categories" class="btn-secondary"> Explore Categories </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="news-logo bbc">BBC</span>
+          <span class="news-logo cnn">CNN</span>
+          <span class="news-logo reuters">REUTERS</span>
+          <span class="news-logo aljazeera">ALJAZEERA</span>
+          <span class="news-logo dw">DW</span>
+          <span class="news-logo ap">AP</span>
+          <span class="news-logo guardian">The Guardian</span>
+          <span class="news-logo nbc">NBC NEWS</span>
+        </div>
+
+        <!-- Duplicate for infinite scrolling -->
+
+        <div class="marquee-group" aria-hidden="true">
+          <span class="news-logo bbc">BBC</span>
+          <span class="news-logo cnn">CNN</span>
+          <span class="news-logo reuters">REUTERS</span>
+          <span class="news-logo aljazeera">ALJAZEERA</span>
+          <span class="news-logo dw">DW</span>
+          <span class="news-logo ap">AP</span>
+          <span class="news-logo guardian">The Guardian</span>
+          <span class="news-logo nbc">NBC NEWS</span>
+        </div>
+      </div>
+    </section>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
